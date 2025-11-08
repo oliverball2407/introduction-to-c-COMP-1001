@@ -1,0 +1,39 @@
+/*
+------------------DR VASILIOS KELEFOURAS-----------------------------------------------------
+------------------COMP1001 ------------------------------------------------------------------
+------------------COMPUTER SYSTEMS MODULE-------------------------------------------------
+------------------UNIVERSITY OF PLYMOUTH, SCHOOL OF ENGINEERING, COMPUTING AND MATHEMATICS---
+*/
+
+
+#include <stdio.h> //this library is needed for printf() function
+#include <windows.h> //this library is needed for pause() function
+
+void main() {
+	
+	short a[5] = { 1, 2, 3, 4, 5 };
+	short b[5] = { 2, 3, 4, 5, 6 };
+	short c[5];
+
+	
+
+	for (size_t i = 0; i < sizeof(a) / sizeof(short); i++)
+	{
+		short num1 = *a + sizeof(short) * i;
+		short num2 = *b + sizeof(short) * i;
+		
+		short* destination = c + sizeof(short) * i;
+
+		*destination = num1 + num2;
+	}
+
+	for (size_t i = 0; i < sizeof(c) / sizeof(short); i++)
+	{
+		printf("%d", *c + sizeof(short) * i);
+	}
+	
+
+
+	system("pause"); //this function prevents from closing the output window
+
+}
